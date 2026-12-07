@@ -1,0 +1,83 @@
+mkdir -p build/ghdl
+python3 tests/referencia.py build/casos-logisim.tsv
+kicad-cli version > build/kicad-versao.txt
+/caminho/ghdl --version > build/ghdl-versao.txt
+/caminho/ghdl -a --std=08 --workdir=build/ghdl vhdl/msi.vhd vhdl/controlador.vhd tests/tb_blocos.vhd tests/tb_integracao.vhd
+/caminho/ghdl -e --std=08 --workdir=build/ghdl tb_blocos
+g++ -std=c++17 -Wall -Wextra -Werror tests/protocolo.cpp -o build/teste_protocolo
+/caminho/ghdl -e --std=08 --workdir=build/ghdl tb_integracao
+/caminho/ghdl -r --std=08 --workdir=build/ghdl tb_blocos --assert-level=error | tee build/blocos.log
+tests/tb_blocos.vhd:172:5:@51840ns:(report note): CASOS_BLOCOS=4936
+simulation finished @51840ns
+/caminho/ghdl -r --std=08 --workdir=build/ghdl tb_integracao --assert-level=error --vcd=build/integracao.vcd | tee build/integracao.log
+tests/tb_integracao.vhd:111:5:@1676us:(report note): CASOS_INTEGRACAO=62
+simulation finished @1676us
+/caminho/ghdl --synth --std=08 --workdir=build/ghdl controlador > build/controlador-sintese.vhd
+arduino-cli --config-file "/caminho/arduino/config.yml" core list | tee build/arduino-versao.txt
+kicad-cli sch erc --exit-code-violations -o build/erc.rpt hardware/fechadura.kicad_sch
+build/teste_protocolo | tee build/protocolo.log
+CASOS_PROTOCOLO=7467
+/caminho/ngspice -b -o build/ngspice.log hardware/potencia.cir
+******
+** ngspice-47 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2026, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Tue Aug 11 00:00:00 UTC 2026
+******
+
+Batch mode
+
+Comments and warnings go to log-file: build/ngspice.log
+
+ID          Installed Latest Name
+esp32:esp32 3.0.7     4.0.0  esp32
+
+grep -Eq '^esp32:esp32[[:space:]]+3[.]0[.]7[[:space:]]' build/arduino-versao.txt
+arduino-cli --config-file "/caminho/arduino/config.yml" compile --fqbn "esp32:esp32:XIAO_ESP32S3:PSRAM=opi" --output-dir build/firmware firmware/visao 2>&1 | tee build/firmware.log
+python3 tests/spice.py build/ngspice.log
+MEDIDAS_SPICE=7
+gate_dc=4.92611
+current_dc=0.39834
+v_dreno=12.3694
+normal_10pct=0.0669903
+emerg_10pct=0.156987
+cap_min=1.55245e-05
+cap_max=2.23516e-05
+GHDL="/caminho/ghdl" LOGISIM_JAR="/caminho/logisim-evolution-5.0.0-all.jar" python3 tests/mutacoes.py | tee build/mutacoes.log
+Found 0 violations
+Saved ERC Report to build/erc.rpt
+kicad-cli sch export netlist --format kicadxml -o build/fechadura.net.xml hardware/fechadura.kicad_sch
+python3 tests/pinos.py build/fechadura.net.xml build/interconexoes.csv | tee build/pinos.log
+COMPONENTES_ESQUEMA=115 U=24 NODES=562 LIGADOS=538 SEM_CONEXAO=24
+CASOS_NETLIST=9280
+kicad-cli sch export pdf --no-background-color --exclude-pdf-property-popups --exclude-pdf-hierarchical-links --exclude-pdf-metadata -o build/esquematico.pdf hardware/fechadura.kicad_sch
+Plotted to 'build/esquematico.pdf'.
+Done.
+test -f "/caminho/logisim-evolution-5.0.0-all.jar" || (echo 'Defina LOGISIM_JAR com o caminho do JAR do Logisim Evolution 5.0.0'; exit 1)
+java -jar "/caminho/logisim-evolution-5.0.0-all.jar" --version > build/logisim-versao.txt
+java -Djava.awt.headless=true -cp "/caminho/logisim-evolution-5.0.0-all.jar" tests/SimulaLogisim.java logisim/fechadura.circ build/casos-logisim.tsv build/capturas | tee build/logisim.log
+DETECTADA saturacao
+DETECTADA prioridade
+DETECTADA polaridade_incendio
+DETECTADA lockdown
+DETECTADA faixa_id
+DETECTADA saida_registro
+DETECTADA logisim_saturacao
+DETECTADA logisim_polaridade
+DETECTADA kicad_pino
+MUTACOES_DETECTADAS=9
+Diagnostico=1024
+Faixa_ID=16
+Gray_binario=8
+HC148_prioridade=512
+Nucleo_NAND=64
+Painel_de_bancada=220
+Registro_HC173=1025
+Soma_e_limiar=256
+CASOS_LOGISIM=3125
+Sketch uses 2470513 bytes (73%) of program storage space. Maximum is 3342336 bytes.
+Global variables use 37412 bytes (11%) of dynamic memory, leaving 290268 bytes for local variables. Maximum is 327680 bytes.

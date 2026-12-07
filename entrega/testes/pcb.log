@@ -1,0 +1,48 @@
+mkdir -p build/pcb
+kicad-cli sch export netlist --format kicadxml -o build/pcb/esquema.xml hardware/fechadura.kicad_sch
+kicad-cli sch erc --exit-code-violations -o build/pcb/erc.rpt hardware/fechadura.kicad_sch
+Found 0 violations
+Saved ERC Report to build/pcb/erc.rpt
+kicad-cli pcb drc --schematic-parity --severity-all --exit-code-violations --format json -o build/pcb/drc.json hardware/fechadura.kicad_pcb
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to build/pcb/drc.json
+python3 tests/pinos.py build/pcb/esquema.xml build/pcb/interconexoes.csv
+COMPONENTES_ESQUEMA=115 U=24 NODES=562 LIGADOS=538 SEM_CONEXAO=24
+CASOS_NETLIST=9280
+python3 tests/pcb_placa.py hardware/fechadura.kicad_pcb build/pcb/esquema.xml build/pcb
+PCB_TERMINAIS=562  PCB_ILHAS=564  PCB_CAMINHOS_RLC=24  PCB_MUTACOES=1
+python3 tests/pcb_spice.py build/pcb/parasitas.json build/pcb/spice --spice "/caminho/ngspice"
+NGSPICE_ANALOGICO=21 cenários aprovados
+NGSPICE_MUTACAO=1 detectada, VDS sem D1: 55.48 V
+python3 tests/pcb_integrada.py build/pcb/esquema.xml build/pcb/parasitas.json build/pcb/spice --spice "/caminho/ngspice"
+NGSPICE_INTEGRACAO=20 estados, 66 asserções
+mkdir -p build/pcb/gerber
+kicad-cli pcb export gerbers -o build/pcb/gerber/ -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,F.Paste,B.Paste,Edge.Cuts --subtract-soldermask --check-zones hardware/fechadura.kicad_pcb
+Plotted to 'build/pcb/gerber/fechadura-F_Cu.gtl'.
+Plotted to 'build/pcb/gerber/fechadura-B_Cu.gbl'.
+Plotted to 'build/pcb/gerber/fechadura-F_Paste.gtp'.
+Plotted to 'build/pcb/gerber/fechadura-B_Paste.gbp'.
+Plotted to 'build/pcb/gerber/fechadura-F_Silkscreen.gto'.
+Plotted to 'build/pcb/gerber/fechadura-B_Silkscreen.gbo'.
+Plotted to 'build/pcb/gerber/fechadura-F_Mask.gts'.
+Plotted to 'build/pcb/gerber/fechadura-B_Mask.gbs'.
+Plotted to 'build/pcb/gerber/fechadura-Edge_Cuts.gm1'.
+kicad-cli pcb export drill -o build/pcb/gerber/ --excellon-units mm --excellon-separate-th hardware/fechadura.kicad_pcb
+Created file 'build/pcb/gerber/fechadura-PTH.drl'
+Created file 'build/pcb/gerber/fechadura-NPTH.drl'
+Done.
+kicad-cli pcb export ipcd356 -o build/pcb/gerber/fechadura.d356 hardware/fechadura.kicad_pcb
+Successfully created IPC-D-356 file
+kicad-cli pcb export pdf --mode-single -l Edge.Cuts,F.Fab,F.Silkscreen --sketch-pads-on-fab-layers --no-property-popups -o build/pcb/montagem-frente.pdf hardware/fechadura.kicad_pcb
+Plotted to 'build/pcb/montagem-frente.pdf'.
+Done.
+kicad-cli pcb export pdf --mode-single -l Edge.Cuts,B.Fab,B.Silkscreen --sketch-pads-on-fab-layers --mirror --no-property-popups -o build/pcb/montagem-verso.pdf hardware/fechadura.kicad_pcb
+Plotted to 'build/pcb/montagem-verso.pdf'.
+Done.
+kicad-cli pcb export pdf --mode-multipage -l F.Cu,B.Cu --cl Edge.Cuts --no-property-popups -o build/pcb/cobre.pdf hardware/fechadura.kicad_pcb
+Plotted to 'build/pcb/cobre.pdf'.
+Done.
+python3 scripts/pcb_cam.py build/pcb
+CAM_IPC=564 ilhas, 107 vias; Excellon 573 PTH + 4 NPTH; 9 Gerbers

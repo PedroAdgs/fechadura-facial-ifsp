@@ -108,6 +108,11 @@ Para regenerar a planilha de materiais, use `make bom` com LibreOffice e um Pyth
 
 ## Resultados da revisão
 
+Os logs registram a execução em um clone limpo da revisão [`05eb636`](https://github.com/PedroAdgs/fechadura-facial-ifsp/commit/05eb6369dd6df42c540bfb259c69b155136fde33). Os caminhos locais foram substituídos por exemplos.
+
+- [Verificação geral](entrega/testes/verificar.log) com VHDL, Logisim, KiCad, protocolo C++, firmware, potência e mutações.
+- [Verificação da PCB](entrega/testes/pcb.log) com paridade KiCad, extração RLC, ngspice e geração CAM.
+
 | Verificação | Resultado |
 | --- | --- |
 | VHDL com GHDL | 4.936 casos de bloco, 62 de integração e síntese do controlador |
