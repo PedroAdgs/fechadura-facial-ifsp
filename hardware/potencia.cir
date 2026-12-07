@@ -1,0 +1,39 @@
+* Circuito de potência do eletroímã e caminho RC de CAP
+* L é hipotético. Contato e MOS são chaves simplificadas; sem modelo magnético.
+.param LBOB=100m RBOB=30
+VSUP raw12 0 12
+VCONTACT nc 0 PWL(0 5 149.99m 5 150m 0 220m 0)
+SCONTACT raw12 magplus nc 0 CONTACT
+.model CONTACT SW(Ron=0.08 Roff=1e9 Vt=2.5 Vh=0.1)
+VMODE coil 0 PWL(0 0 0.1m 0 0.101m 5 59.99m 5 60m 0 94.99m 0 95m 5 220m 5)
+RG coil gate 1.5k
+RPD gate 0 100k
+CG gate 0 3.2n
+SMOS maglow 0 gate 0 MOS
+.model MOS SW(Ron=0.045 Roff=1e10 Vt=2.5 Vh=0.05)
+LB magplus winding {LBOB}
+RB winding maglow {RBOB}
+D1 maglow magplus D5822
+.model D5822 D(Is=3u N=1.12 Rs=0.055 BV=40 IBV=0.5m Cjo=120p)
+* C parasítico hipotético no borne de saída. Não representa um capacitor de projeto.
+CP maglow 0 50p
+VLOAD src_load 0 PULSE(0 3.3 10u 20n 20n 100u 500m)
+RIN src_load load 2.2k
+RDLY load cap_rc 10k
+CDLY cap_rc 0 1n
+.tran 500n 200m
+.control
+run
+meas tran gate_dc find v(gate) at=50m
+meas tran current_dc find i(LB) at=55m
+meas tran v_dreno max v(maglow) from=59.9m to=80m
+meas tran normal_10pct when i(LB)=0.04 fall=1
+meas tran emerg_10pct when i(LB)=0.04 fall=2
+meas tran cap_min when v(cap_rc)=1.2 rise=1
+meas tran cap_max when v(cap_rc)=2.1 rise=1
+set wr_vecnames
+set wr_singlescale
+wrdata build/potencia.dat v(maglow) v(magplus) i(LB) v(coil) v(cap_rc) v(src_load)
+quit
+.endc
+.end

@@ -1,0 +1,383 @@
+* Integração mista pela netlist física, com modelos funcionais MSI
+.include hardware/spice/modelos.lib
+.model INVERTER d_inverter(rise_delay=12n fall_delay=12n)
+.model BUFFER d_buffer(rise_delay=12n fall_delay=12n)
+.model NOR_GATE d_nor(rise_delay=12n fall_delay=12n)
+.model AND_GATE d_and(rise_delay=12n fall_delay=12n)
+.model BUS_SWITCH SW(Ron=35 Roff=5G Vt=2.5 Vh=.1)
+.model HYST_HCT hyst(in_low=1.05 in_high=1.75 hyst=.35 out_lower_limit=0 out_upper_limit=5 input_domain=.03 fraction=false)
+.model WATCH_PULSE oneshot(cntl_array=[0 5] pw_array=[0.80389 0.80389] clk_trig=2.5 pos_edge_trig=true retrig=true out_low=0 out_high=5 rise_time=10n fall_time=10n)
+Vstim_FIRE_N stim_FIRE_N 0 PWL(0 5 0.329999992 5 0.33 0 0.349999992 0 0.35 5)
+Vstim_REX_N stim_REX_N 0 PWL(0 5 0.299999992 5 0.3 0 0.349999992 0 0.35 5)
+Vstim_LOCK_N stim_LOCK_N 0 PWL(0 5 0.269999992 5 0.27 0 0.349999992 0 0.35 5)
+Vstim_RESET_OK stim_RESET_OK 0 PWL(0 0 0.149999992 0 0.15 5 1.919999992 5 1.92 0 1.999999992 0 2 5)
+Vstim_LIVE stim_LIVE 0 PWL(0 0 0.239999992 0 0.24 5)
+Vstim_DISP_SEL stim_DISP_SEL 0 PWL(0 0 0.241999992 0 0.242 5)
+Vstim_LUX0 stim_LUX0 0 PWL(0 0 0.569999992 0 0.57 5)
+Vstim_LUX1 stim_LUX1 0 PWL(0 0 0.569999992 0 0.57 5)
+Vstim_GR0 stim_GR0 0 PWL(0 0 0.379999992 0 0.38 5 0.409999992 5 0.41 0)
+Vstim_GR1 stim_GR1 0 PWL(0 0)
+Vstim_GR2 stim_GR2 0 PWL(0 0)
+Vstim_BUS_OFF stim_BUS_OFF 0 PWL(0 0 0.439999992 0 0.44 5 0.469999992 5 0.47 0)
+Vstim_DATA stim_DATA 0 PWL(0 0 0.200035992 0 0.200036 3.3 0.200047992 3.3 0.200048 0 0.200051992 0 0.200052 3.3 0.200059992 3.3 0.20006 0 0.200063992 0 0.200064 3.3 0.200067992 3.3 0.200068 0 0.200071992 0 0.200072 3.3 0.200075992 3.3
++ 0.200076 0 0.200079992 0 0.20008 3.3 0.500019992 3.3 0.50002 0 0.500039992 0 0.50004 3.3 0.500047992 3.3 0.500048 0 0.500055992 0 0.500056 3.3 0.500067992 3.3 0.500068 0 0.500071992 0 0.500072 3.3 0.500075992 3.3 0.500076 0 0.500079992 0
++ 0.50008 3.3 0.550019992 3.3 0.55002 0 0.550035992 0 0.550036 3.3 0.550047992 3.3 0.550048 0 0.550051992 0 0.550052 3.3 0.550055992 3.3 0.550056 0 0.550063992 0 0.550064 3.3 0.550067992 3.3 0.550068 0 0.550071992 0 0.550072 3.3 0.550075992
++ 3.3 0.550076 0 0.550079992 0 0.55008 3.3 0.600019992 3.3 0.60002 0 0.600039992 0 0.60004 3.3 0.600047992 3.3 0.600048 0 0.600051992 0 0.600052 3.3 0.600067992 3.3 0.600068 0 0.600071992 0 0.600072 3.3 0.600075992 3.3 0.600076 0
++ 0.600079992 0 0.60008 3.3 0.650019992 3.3 0.65002 0 0.650035992 0 0.650036 3.3 0.650047992 3.3 0.650048 0 0.650051992 0 0.650052 3.3 0.650075992 3.3 0.650076 0 0.650079992 0 0.65008 3.3 0.700019992 3.3 0.70002 0 0.750035992 0 0.750036 3.3
++ 0.750047992 3.3 0.750048 0 0.750051992 0 0.750052 3.3 0.750067992 3.3 0.750068 0 0.750071992 0 0.750072 3.3 0.750075992 3.3 0.750076 0 0.750079992 0 0.75008 3.3)
+Vstim_SCLK stim_SCLK 0 PWL(0 0 0.200021992 0 0.200022 3.3 0.200023992 3.3 0.200024 0 0.200025992 0 0.200026 3.3 0.200027992 3.3 0.200028 0 0.200029992 0 0.20003 3.3 0.200031992 3.3 0.200032 0 0.200033992 0 0.200034 3.3 0.200035992 3.3
++ 0.200036 0 0.200037992 0 0.200038 3.3 0.200039992 3.3 0.20004 0 0.200041992 0 0.200042 3.3 0.200043992 3.3 0.200044 0 0.200045992 0 0.200046 3.3 0.200047992 3.3 0.200048 0 0.200049992 0 0.20005 3.3 0.200051992 3.3 0.200052 0 0.200053992 0
++ 0.200054 3.3 0.200055992 3.3 0.200056 0 0.200057992 0 0.200058 3.3 0.200059992 3.3 0.20006 0 0.200061992 0 0.200062 3.3 0.200063992 3.3 0.200064 0 0.200065992 0 0.200066 3.3 0.200067992 3.3 0.200068 0 0.200069992 0 0.20007 3.3 0.200071992
++ 3.3 0.200072 0 0.200073992 0 0.200074 3.3 0.200075992 3.3 0.200076 0 0.200077992 0 0.200078 3.3 0.200079992 3.3 0.20008 0 0.200081992 0 0.200082 3.3 0.200083992 3.3 0.200084 0 0.500021992 0 0.500022 3.3 0.500023992 3.3 0.500024 0
++ 0.500025992 0 0.500026 3.3 0.500027992 3.3 0.500028 0 0.500029992 0 0.50003 3.3 0.500031992 3.3 0.500032 0 0.500033992 0 0.500034 3.3 0.500035992 3.3 0.500036 0 0.500037992 0 0.500038 3.3 0.500039992 3.3 0.50004 0 0.500041992 0 0.500042
++ 3.3 0.500043992 3.3 0.500044 0 0.500045992 0 0.500046 3.3 0.500047992 3.3 0.500048 0 0.500049992 0 0.50005 3.3 0.500051992 3.3 0.500052 0 0.500053992 0 0.500054 3.3 0.500055992 3.3 0.500056 0 0.500057992 0 0.500058 3.3 0.500059992 3.3
++ 0.50006 0 0.500061992 0 0.500062 3.3 0.500063992 3.3 0.500064 0 0.500065992 0 0.500066 3.3 0.500067992 3.3 0.500068 0 0.500069992 0 0.50007 3.3 0.500071992 3.3 0.500072 0 0.500073992 0 0.500074 3.3 0.500075992 3.3 0.500076 0 0.500077992 0
++ 0.500078 3.3 0.500079992 3.3 0.50008 0 0.500081992 0 0.500082 3.3 0.500083992 3.3 0.500084 0 0.550021992 0 0.550022 3.3 0.550023992 3.3 0.550024 0 0.550025992 0 0.550026 3.3 0.550027992 3.3 0.550028 0 0.550029992 0 0.55003 3.3 0.550031992
++ 3.3 0.550032 0 0.550033992 0 0.550034 3.3 0.550035992 3.3 0.550036 0 0.550037992 0 0.550038 3.3 0.550039992 3.3 0.55004 0 0.550041992 0 0.550042 3.3 0.550043992 3.3 0.550044 0 0.550045992 0 0.550046 3.3 0.550047992 3.3 0.550048 0
++ 0.550049992 0 0.55005 3.3 0.550051992 3.3 0.550052 0 0.550053992 0 0.550054 3.3 0.550055992 3.3 0.550056 0 0.550057992 0 0.550058 3.3 0.550059992 3.3 0.55006 0 0.550061992 0 0.550062 3.3 0.550063992 3.3 0.550064 0 0.550065992 0 0.550066
++ 3.3 0.550067992 3.3 0.550068 0 0.550069992 0 0.55007 3.3 0.550071992 3.3 0.550072 0 0.550073992 0 0.550074 3.3 0.550075992 3.3 0.550076 0 0.550077992 0 0.550078 3.3 0.550079992 3.3 0.55008 0 0.550081992 0 0.550082 3.3 0.550083992 3.3
++ 0.550084 0 0.600021992 0 0.600022 3.3 0.600023992 3.3 0.600024 0 0.600025992 0 0.600026 3.3 0.600027992 3.3 0.600028 0 0.600029992 0 0.60003 3.3 0.600031992 3.3 0.600032 0 0.600033992 0 0.600034 3.3 0.600035992 3.3 0.600036 0 0.600037992
++ 0 0.600038 3.3 0.600039992 3.3 0.60004 0 0.600041992 0 0.600042 3.3 0.600043992 3.3 0.600044 0 0.600045992 0 0.600046 3.3 0.600047992 3.3 0.600048 0 0.600049992 0 0.60005 3.3 0.600051992 3.3 0.600052 0 0.600053992 0 0.600054 3.3
++ 0.600055992 3.3 0.600056 0 0.600057992 0 0.600058 3.3 0.600059992 3.3 0.60006 0 0.600061992 0 0.600062 3.3 0.600063992 3.3 0.600064 0 0.600065992 0 0.600066 3.3 0.600067992 3.3 0.600068 0 0.600069992 0 0.60007 3.3 0.600071992 3.3 0.600072
++ 0 0.600073992 0 0.600074 3.3 0.600075992 3.3 0.600076 0 0.600077992 0 0.600078 3.3 0.600079992 3.3 0.60008 0 0.600081992 0 0.600082 3.3 0.600083992 3.3 0.600084 0 0.650021992 0 0.650022 3.3 0.650023992 3.3 0.650024 0 0.650025992 0
++ 0.650026 3.3 0.650027992 3.3 0.650028 0 0.650029992 0 0.65003 3.3 0.650031992 3.3 0.650032 0 0.650033992 0 0.650034 3.3 0.650035992 3.3 0.650036 0 0.650037992 0 0.650038 3.3 0.650039992 3.3 0.65004 0 0.650041992 0 0.650042 3.3 0.650043992
++ 3.3 0.650044 0 0.650045992 0 0.650046 3.3 0.650047992 3.3 0.650048 0 0.650049992 0 0.65005 3.3 0.650051992 3.3 0.650052 0 0.650053992 0 0.650054 3.3 0.650055992 3.3 0.650056 0 0.650057992 0 0.650058 3.3 0.650059992 3.3 0.65006 0
++ 0.650061992 0 0.650062 3.3 0.650063992 3.3 0.650064 0 0.650065992 0 0.650066 3.3 0.650067992 3.3 0.650068 0 0.650069992 0 0.65007 3.3 0.650071992 3.3 0.650072 0 0.650073992 0 0.650074 3.3 0.650075992 3.3 0.650076 0 0.650077992 0 0.650078
++ 3.3 0.650079992 3.3 0.65008 0 0.650081992 0 0.650082 3.3 0.650083992 3.3 0.650084 0 0.700021992 0 0.700022 3.3 0.700023992 3.3 0.700024 0 0.700025992 0 0.700026 3.3 0.700027992 3.3 0.700028 0 0.700029992 0 0.70003 3.3 0.700031992 3.3
++ 0.700032 0 0.700033992 0 0.700034 3.3 0.700035992 3.3 0.700036 0 0.700037992 0 0.700038 3.3 0.700039992 3.3 0.70004 0 0.700041992 0 0.700042 3.3 0.700043992 3.3 0.700044 0 0.700045992 0 0.700046 3.3 0.700047992 3.3 0.700048 0 0.700049992
++ 0 0.70005 3.3 0.700051992 3.3 0.700052 0 0.700053992 0 0.700054 3.3 0.700055992 3.3 0.700056 0 0.700057992 0 0.700058 3.3 0.700059992 3.3 0.70006 0 0.700061992 0 0.700062 3.3 0.700063992 3.3 0.700064 0 0.700065992 0 0.700066 3.3
++ 0.700067992 3.3 0.700068 0 0.700069992 0 0.70007 3.3 0.700071992 3.3 0.700072 0 0.700073992 0 0.700074 3.3 0.700075992 3.3 0.700076 0 0.700077992 0 0.700078 3.3 0.700079992 3.3 0.70008 0 0.700081992 0 0.700082 3.3 0.700083992 3.3 0.700084
++ 0 0.750021992 0 0.750022 3.3 0.750023992 3.3 0.750024 0 0.750025992 0 0.750026 3.3 0.750027992 3.3 0.750028 0 0.750029992 0 0.75003 3.3 0.750031992 3.3 0.750032 0 0.750033992 0 0.750034 3.3 0.750035992 3.3 0.750036 0 0.750037992 0
++ 0.750038 3.3 0.750039992 3.3 0.75004 0 0.750041992 0 0.750042 3.3 0.750043992 3.3 0.750044 0 0.750045992 0 0.750046 3.3 0.750047992 3.3 0.750048 0 0.750049992 0 0.75005 3.3 0.750051992 3.3 0.750052 0 0.750053992 0 0.750054 3.3 0.750055992
++ 3.3 0.750056 0 0.750057992 0 0.750058 3.3 0.750059992 3.3 0.75006 0 0.750061992 0 0.750062 3.3 0.750063992 3.3 0.750064 0 0.750065992 0 0.750066 3.3 0.750067992 3.3 0.750068 0 0.750069992 0 0.75007 3.3 0.750071992 3.3 0.750072 0
++ 0.750073992 0 0.750074 3.3 0.750075992 3.3 0.750076 0 0.750077992 0 0.750078 3.3 0.750079992 3.3 0.75008 0 0.750081992 0 0.750082 3.3 0.750083992 3.3 0.750084 0)
+Vstim_LOAD stim_LOAD 0 PWL(0 0 0.200085992 0 0.200086 3.3 0.200185992 3.3 0.200186 0 0.500085992 0 0.500086 3.3 0.500185992 3.3 0.500186 0 0.550085992 0 0.550086 3.3 0.550185992 3.3 0.550186 0 0.600085992 0 0.600086 3.3 0.600185992 3.3
++ 0.600186 0 0.650085992 0 0.650086 3.3 0.650185992 3.3 0.650186 0 0.700085992 0 0.700086 3.3 0.700185992 3.3 0.700186 0 0.750085992 0 0.750086 3.3 0.750185992 3.3 0.750186 0)
+Vstim_WINDOW stim_WINDOW 0 PWL(0 0 0.200205992 0 0.200206 3.3 0.499999992 3.3 0.5 0 0.500205992 0 0.500206 3.3 0.549999992 3.3 0.55 0 0.550205992 0 0.550206 3.3 0.599999992 3.3 0.6 0 0.600205992 0 0.600206 3.3 0.649999992 3.3 0.65 0
++ 0.650205992 0 0.650206 3.3 0.699999992 3.3 0.7 0 0.700205992 0 0.700206 3.3 0.749999992 3.3 0.75 0 0.779999992 0 0.78 3.3)
+Vcc supply5 0 5
+Alogic [supply5 0] [logic_one logic_zero] COMP_HC
+Rg_DATA stim_DATA j1_DATA 65
+Cj_DATA j1_DATA 0 20p
+XDATAsrc j1_DATA pin_DATA 0 PI R=0.0488219038 L=1.81198797e-08 C=2.51797795e-12
+R5 pin_DATA 0 10k
+R36 pin_DATA pre_DATA 2.2k
+XDATA pre_DATA v_DATA 0 PI R=0.0309017778 L=1.12206222e-08 C=1.53309333e-12
+Cload_DATA v_DATA 0 12p
+Ain_DATA [v_DATA] [d_data] COMP_HCT
+Rg_SCLK stim_SCLK j1_SCLK 65
+Cj_SCLK j1_SCLK 0 20p
+XSCLKsrc j1_SCLK pin_SCLK 0 PI R=0.0420243991 L=1.55185397e-08 C=2.02778095e-12
+R6 pin_SCLK 0 10k
+R37 pin_SCLK pre_SCLK 2.2k
+XSCLK pre_SCLK v_SCLK 0 PI R=0.064798208 L=2.35653255e-08 C=3.26897754e-12
+Cload_SCLK v_SCLK 0 23p
+Ain_SCLK [v_SCLK] [d_sclk] COMP_HCT
+Rg_LOAD stim_LOAD j1_LOAD 65
+Cj_LOAD j1_LOAD 0 20p
+XLOADsrc j1_LOAD pin_LOAD 0 PI R=0.0355489482 L=1.28471319e-08 C=1.77706978e-12
+R7 pin_LOAD 0 10k
+R38 pin_LOAD pre_LOAD 2.2k
+XLOAD pre_LOAD v_LOAD 0 PI R=0.0622839912 L=2.22807645e-08 C=3.22648006e-12
+Cload_LOAD v_LOAD 0 23p
+Ain_LOAD [v_LOAD] [d_load] COMP_HCT
+Rg_WINDOW stim_WINDOW j1_WINDOW 65
+Cj_WINDOW j1_WINDOW 0 20p
+XWINDOWsrc j1_WINDOW pin_WINDOW 0 PI R=0.0383282704 L=1.42248947e-08 C=1.8337342e-12
+R8 pin_WINDOW 0 10k
+R39 pin_WINDOW pre_WINDOW 2.2k
+XWINDOW pre_WINDOW v_WINDOW 0 PI R=0.0467893754 L=1.67812814e-08 C=2.36719221e-12
+Cload_WINDOW v_WINDOW 0 12p
+Ain_WINDOW v_WINDOW quiet_window HYST_HCT
+Awindow [quiet_window] [d_window] COMP_HC
+R18 v_LOAD rc_in 10k
+Xcapture rc_in rc_hct 0 PI R=0.0188416071 L=6.99956248e-09 C=8.99934371e-13
+C3 rc_hct 0 1n
+Acapture rc_hct cap_hyst HYST_HCT
+Afirst [cap_hyst] [d_cap_to_inv] COMP_HC
+Acapfirst d_cap_to_inv d_cap_inv INVERTER
+Ashift_U1_0 d_data d_sclk logic_zero d_mr d_shift_U1_0 null DFF_HC
+Alatch_U1_0 d_shift_U1_0 d_load logic_zero logic_zero d_id_d0 null DFF_HC
+Ashift_U1_1 d_shift_U1_0 d_sclk logic_zero d_mr d_shift_U1_1 null DFF_HC
+Alatch_U1_1 d_shift_U1_1 d_load logic_zero logic_zero d_id_d1 null DFF_HC
+Ashift_U1_2 d_shift_U1_1 d_sclk logic_zero d_mr d_shift_U1_2 null DFF_HC
+Alatch_U1_2 d_shift_U1_2 d_load logic_zero logic_zero d_id_d2 null DFF_HC
+Ashift_U1_3 d_shift_U1_2 d_sclk logic_zero d_mr d_shift_U1_3 null DFF_HC
+Alatch_U1_3 d_shift_U1_3 d_load logic_zero logic_zero d_id_d3 null DFF_HC
+Ashift_U1_4 d_shift_U1_3 d_sclk logic_zero d_mr d_shift_U1_4 null DFF_HC
+Alatch_U1_4 d_shift_U1_4 d_load logic_zero logic_zero d_s0 null DFF_HC
+Ashift_U1_5 d_shift_U1_4 d_sclk logic_zero d_mr d_shift_U1_5 null DFF_HC
+Alatch_U1_5 d_shift_U1_5 d_load logic_zero logic_zero d_s1 null DFF_HC
+Ashift_U1_6 d_shift_U1_5 d_sclk logic_zero d_mr d_shift_U1_6 null DFF_HC
+Alatch_U1_6 d_shift_U1_6 d_load logic_zero logic_zero d_s2 null DFF_HC
+Ashift_U1_7 d_shift_U1_6 d_sclk logic_zero d_mr d_serial_hi null DFF_HC
+Alatch_U1_7 d_serial_hi d_load logic_zero logic_zero d_s3 null DFF_HC
+Ashift_U2_0 d_serial_hi d_sclk logic_zero d_mr d_shift_U2_0 null DFF_HC
+Ashift_U2_1 d_shift_U2_0 d_sclk logic_zero d_mr d_shift_U2_1 null DFF_HC
+Alatch_U2_1 d_shift_U2_1 d_load logic_zero logic_zero d_present null DFF_HC
+Ashift_U2_2 d_shift_U2_1 d_sclk logic_zero d_mr d_shift_U2_2 null DFF_HC
+Alatch_U2_2 d_shift_U2_2 d_load logic_zero logic_zero d_candidate null DFF_HC
+Ashift_U2_3 d_shift_U2_2 d_sclk logic_zero d_mr d_shift_U2_3 null DFF_HC
+Alatch_U2_3 d_shift_U2_3 d_load logic_zero logic_zero d_tag null DFF_HC
+Ashift_U2_4 d_shift_U2_3 d_sclk logic_zero d_mr d_shift_U2_4 null DFF_HC
+Ashift_U2_5 d_shift_U2_4 d_sclk logic_zero d_mr d_shift_U2_5 null DFF_HC
+Ashift_U2_6 d_shift_U2_5 d_sclk logic_zero d_mr d_shift_U2_6 null DFF_HC
+Ashift_U2_7 d_shift_U2_6 d_sclk logic_zero d_mr d_shift_U2_7 null DFF_HC
+Acapdrive [d_cap] [cap_pre] DRIVE_5
+Xcap_out cap_pre cap_pin 0 PI R=0.111060201 L=4.00860705e-08 C=5.86291057e-12
+Ccapload cap_pin 0 15p
+Acaprecv [cap_pin] [d_cap_clock] COMP_HC
+Ahasframe logic_one d_cap_clock logic_zero d_mr d_has_frame null DFF_HC
+Abus_enable [d_bus_off d_mr] d_bus_enable NOR_GATE
+Abus_enable_ana [d_bus_enable] [v_bus_enable] DRIVE_5
+Aid_0 d_id_d0 d_cap_clock logic_zero d_mr id_stored0 null DFF_HC
+Aid_ana0 [id_stored0] [id_driver0] DRIVE_5
+Sid0 id_driver0 v_id0 v_bus_enable 0 BUS_SWITCH
+Rid0 v_id0 0 47k
+Cid0 v_id0 0 8p
+Aid_in0 [v_id0] [d_id0] COMP_HC
+Aid_1 d_id_d1 d_cap_clock logic_zero d_mr id_stored1 null DFF_HC
+Aid_ana1 [id_stored1] [id_driver1] DRIVE_5
+Sid1 id_driver1 v_id1 v_bus_enable 0 BUS_SWITCH
+Rid1 v_id1 0 47k
+Cid1 v_id1 0 8p
+Aid_in1 [v_id1] [d_id1] COMP_HC
+Aid_2 d_id_d2 d_cap_clock logic_zero d_mr id_stored2 null DFF_HC
+Aid_ana2 [id_stored2] [id_driver2] DRIVE_5
+Sid2 id_driver2 v_id2 v_bus_enable 0 BUS_SWITCH
+Rid2 v_id2 0 47k
+Cid2 v_id2 0 8p
+Aid_in2 [v_id2] [d_id2] COMP_HC
+Aid_3 d_id_d3 d_cap_clock logic_zero d_mr id_stored3 null DFF_HC
+Aid_ana3 [id_stored3] [id_driver3] DRIVE_5
+Sid3 id_driver3 v_id3 v_bus_enable 0 BUS_SWITCH
+Rid3 v_id3 0 47k
+Cid3 v_id3 0 8p
+Aid_in3 [v_id3] [d_id3] COMP_HC
+Aw1 v_tag_invert 0 v_mr wd1 WATCH_PULSE
+Anw1 [wd1] [wd1_d] COMP_HC
+Awdinv1 wd1_d d_q1_n INVERTER
+Aw2 v_tag 0 v_mr wd2 WATCH_PULSE
+Anw2 [wd2] [wd2_d] COMP_HC
+Awdinv2 wd2_d d_q2_n INVERTER
+Ataginv d_tag d_tag_invert INVERTER
+Atrigger1 [d_tag_invert d_reset_ok] d_trigger1 AND_GATE
+Atrigger2 [d_tag d_reset_ok] d_trigger2 AND_GATE
+Awatch [d_trigger2 d_trigger1 d_mr] [v_tag v_tag_invert v_mr] DRIVE_5
+.model LUT_0 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0111")
+Agate_0 [d_sum0 d_cout] [d_sat0] LUT_0
+.model LUT_1 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0111")
+Agate_1 [d_sum1 d_cout] [d_sat1] LUT_1
+.model LUT_2 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0111")
+Agate_2 [d_sum2 d_cout] [d_sat2] LUT_2
+.model LUT_3 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0111")
+Agate_3 [d_sum3 d_cout] [d_sat3] LUT_3
+.model LUT_4 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0111")
+Agate_4 [d_id1 d_id2] [d_id12] LUT_4
+.model LUT_5 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0111")
+Agate_5 [d_id0 d_id3] [d_id03] LUT_5
+.model LUT_6 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0111")
+Agate_6 [d_id03 d_id12] [d_idnz] LUT_6
+.model LUT_7 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0111")
+Agate_7 [d_m1 d_m2] [d_m12] LUT_7
+.model LUT_8 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="1110")
+Agate_8 [d_id3 d_id12] [d_idle9] LUT_8
+.model LUT_9 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_9 [d_lt10] [d_score_ok] LUT_9
+.model LUT_10 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_10 [d_live] [d_nlive] LUT_10
+.model LUT_11 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_11 [d_alarm_n] [d_alarm] LUT_11
+.model LUT_12 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0001")
+Agate_12 [d_idle9 d_idnz] [d_id_ok] LUT_12
+.model LUT_13 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0001")
+Agate_13 [d_m12 d_m3] [d_tens_raw] LUT_13
+.model LUT_14 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0001")
+Agate_14 [d_window_ok d_fresh] [d_window_fresh] LUT_14
+.model LUT_15 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0001")
+Agate_15 [d_window_fresh d_has_frame] [d_active] LUT_15
+.model LUT_16 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="00000001")
+Agate_16 [d_active d_present d_candidate] [d_disp_valid] LUT_16
+.model LUT_17 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="00000001")
+Agate_17 [d_disp_valid d_id_ok d_score_ok] [d_f] LUT_17
+.model LUT_18 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0001")
+Agate_18 [d_active d_present] [d_pres_active] LUT_18
+.model LUT_19 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0110")
+Agate_19 [d_b2 d_bgray1] [d_b1] LUT_19
+.model LUT_20 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="0110")
+Agate_20 [d_b1 d_bgray0] [d_b0] LUT_20
+.model LUT_23 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="11111110")
+Agate_23 [d_f d_live d_closed] [d_i4_n] LUT_23
+.model LUT_24 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="11111110")
+Agate_24 [d_f d_nlive d_code1_n] [d_alarm_n] LUT_24
+.model LUT_25 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="1110")
+Agate_25 [d_eligible d_lock_n] [d_face_n] LUT_25
+.model LUT_26 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10000000")
+Agate_26 [d_b2 d_b1 d_b0] [d_closed] LUT_26
+.model LUT_27 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="1000")
+Agate_27 [d_mr d_unlock] [d_coil] LUT_27
+.model LUT_28 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_28 [d_tens_n] [d_tens] LUT_28
+.model LUT_29 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="1110")
+Agate_29 [d_code1_n d_face_n] [d_unlock] LUT_29
+.model LUT_30 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="1110")
+Agate_30 [d_q1_n d_q2_n] [d_fresh] LUT_30
+.model LUT_31 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="1110")
+Agate_31 [d_disp_valid d_tens_raw] [d_tens_n] LUT_31
+.model LUT_32 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_32 [d_i4_n] [d_eligible] LUT_32
+.model LUT_34 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_34 [d_cap_inv] [d_cap] LUT_34
+.model LUT_35 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_35 [d_reset_ok] [d_mr] LUT_35
+.model LUT_36 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_36 [d_window_n] [d_window_ok] LUT_36
+.model LUT_37 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_37 [d_window] [d_window_n] LUT_37
+.model LUT_39 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_39 [d_gr0] [d_ng0] LUT_39
+.model LUT_40 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_40 [d_ng0] [d_bgray0] LUT_40
+.model LUT_41 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_41 [d_gr1] [d_ng1] LUT_41
+.model LUT_42 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_42 [d_ng1] [d_bgray1] LUT_42
+.model LUT_43 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_43 [d_gr2] [d_ng2] LUT_43
+.model LUT_44 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="10")
+Agate_44 [d_ng2] [d_b2] LUT_44
+.model LUT_45 d_genlut(rise_delay=[18n 18n 18n 18n 18n] fall_delay=[18n 18n 18n 18n 18n] table_values="01010101010101011010101010101010010101010101010110101010101010100011001100110011011001100110011011001100110011001001100110011001000011110000111100011110000111100011110000111100011110000111100000000000111111110000000111111110000000111111110000000111111110000000000000000000000000000000000100000000000000110000000000000111")
+Agate_45 [d_s0 d_s1 d_s2 d_s3 d_lux0 d_lux1] [d_sum0 d_sum1 d_sum2 d_sum3 d_cout] LUT_45
+.model LUT_46 d_genlut(rise_delay=[18n 18n 18n 18n] fall_delay=[18n 18n 18n 18n] table_values="01010101010101010101010101010101001100110011001111001100110011000000111100001111110000111100001100000000111111110011111111000000")
+Agate_46 [d_m0 d_m1 d_m2 d_m3 d_tens_raw] [d_bcd0 d_bcd1 d_bcd2 d_bcd3] LUT_46
+.model LUT_47 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="1111111111000000")
+Agate_47 [d_sat0 d_sat1 d_sat2 d_sat3] [d_lt10] LUT_47
+.model LUT_48 d_genlut(rise_delay=[18n 18n 18n 18n 18n] fall_delay=[18n 18n 18n 18n 18n] table_values="00000000111100110000000000001111000000000000000100000000000000011111111111111110")
+Agate_48 [d_i4_n d_lock_n d_rex_n d_fire_n] [d_code0_n d_code1_n d_code2_n d_gs_n d_eo_n] LUT_48
+.model LUT_49 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="01010011")
+Agate_49 [d_id0 d_sat0 d_disp_sel] [d_m0] LUT_49
+.model LUT_50 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="01010011")
+Agate_50 [d_id1 d_sat1 d_disp_sel] [d_m1] LUT_50
+.model LUT_51 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="01010011")
+Agate_51 [d_id2 d_sat2 d_disp_sel] [d_m2] LUT_51
+.model LUT_52 d_genlut(rise_delay=[18n] fall_delay=[18n] table_values="01010011")
+Agate_52 [d_id3 d_sat3 d_disp_sel] [d_m3] LUT_52
+.model LUT_53 d_genlut(rise_delay=[18n 18n 18n 18n 18n 18n 18n] fall_delay=[18n 18n 18n 18n 18n 18n 18n] table_values="00000000000000001011010111000000000000000000000011111001110000000000000000000000110111111100000000000000000000001011011010000000000000000000000010100010100000000000000000000000100011101100000000000000000000000011111011000000")
+Agate_53 [d_bcd0 d_bcd1 d_bcd2 d_bcd3 d_disp_valid] [d_sega d_segb d_segc d_segd d_sege d_segf d_segg] LUT_53
+Aprobe [d_unlock d_alarm d_active d_coil d_has_frame d_fresh d_tens d_disp_valid d_sega d_segd d_id0 d_id1 d_id2 d_id3 d_sat0 d_sat1 d_sat2 d_sat3 d_code0_n d_code1_n d_code2_n] [unlock alarm active coil_cmd has_frame fresh tens disp_valid seg_a seg_d id0 id1 id2 id3 sat0 sat1 sat2 sat3 cod0 cod1 cod2] DRIVE_5
+Astim_LUX1 [stim_LUX1] [d_lux1] COMP_HC
+Astim_RESET_OK [stim_RESET_OK] [d_reset_ok] COMP_HC
+Astim_GR2 [stim_GR2] [d_gr2] COMP_HC
+Astim_LOCK_N [stim_LOCK_N] [d_lock_n] COMP_HC
+Astim_FIRE_N [stim_FIRE_N] [d_fire_n] COMP_HC
+Astim_DISP_SEL [stim_DISP_SEL] [d_disp_sel] COMP_HC
+Astim_GR0 [stim_GR0] [d_gr0] COMP_HC
+Astim_LIVE [stim_LIVE] [d_live] COMP_HC
+Astim_GR1 [stim_GR1] [d_gr1] COMP_HC
+Astim_LUX0 [stim_LUX0] [d_lux0] COMP_HC
+Astim_BUS_OFF [stim_BUS_OFF] [d_bus_off] COMP_HC
+Astim_REX_N [stim_REX_N] [d_rex_n] COMP_HC
+Bidnum idnum 0 V=(V(id0)+2*V(id1)+4*V(id2)+8*V(id3))/5
+Bsatnum satnum 0 V=(V(sat0)+2*V(sat1)+4*V(sat2)+8*V(sat3))/5
+Bcode code 0 V=(V(cod0)+2*V(cod1)+4*V(cod2))/5
+.temp 27
+VSUP v12 0 12
+Xfonte v12 fuse1 0 PI R=0.030807487 L=2.85065752e-08 C=9.62730131e-12
+Xfusivel fuse2 j3_1 0 PI R=0.00986308302 L=8.71411315e-09 C=2.6999396e-12
+Xpositivo j3_2 coilp 0 PI R=0.00990317651 L=8.7520012e-09 C=2.71320042e-12
+Xdreno coilm q_d 0 PI R=0.0138146229 L=1.24483183e-08 C=4.00691142e-12
+Xretorno q_s 0 0 PI R=0.0502939882 L=6.22284251e-08 C=2.14299488e-11
+Xclamp_p coilp d_k 0 PI R=0.0182123861 L=1.5997704e-08 C=4.89919639e-12
+Xclamp_n coilm d_a 0 PI R=0.00816719351 L=7.11149757e-09 C=2.13902415e-12
+Rfuse fuse1 fuse2 .077
+Vnc nc 0 5
+Snc j3_1 j3_2 nc 0 CONTATO
+Bcoil_cmd cmd q_s V=V(coil_cmd)
+Rgate cmd gate_start 1.5k
+Rgate_pd gate_start q_s 100k
+Xgate gate_start gate q_s PI R=0.0556588616 L=2.03570508e-08 C=2.78345974e-12
+Mreal q_d gate q_s IRL_APROX
+
+Bvgs vgs 0 V=V(gate)-V(q_s)
+Bvds vds 0 V=V(q_d)-V(q_s)
+Lload coilp coil_internal 0.1
+Rload coil_internal coilm 30
+Dclamp d_a d_k D5822
+Rdc dr_ref 0 20meg
+Rbridge j3_2 dr_ref 20meg
+.tran 10u 2.06
+.control
+run
+meas tran reset_coil_cmd find v(coil_cmd) at=0.03
+meas tran reset_mag_i find i(Lload) at=0.03
+meas tran reset_unlock find v(unlock) at=0.03
+meas tran reset_has_frame find v(has_frame) at=0.03
+meas tran reset_fresh find v(fresh) at=0.03
+meas tran sem_amostra_coil_cmd find v(coil_cmd) at=0.18
+meas tran sem_amostra_mag_i find i(Lload) at=0.18
+meas tran sem_amostra_has_frame find v(has_frame) at=0.18
+meas tran sem_amostra_active find v(active) at=0.18
+meas tran sem_amostra_fresh find v(fresh) at=0.18
+meas tran janela_fechada_active find v(active) at=0.20019
+meas tran janela_fechada_idnum find v(idnum) at=0.20019
+meas tran janela_fechada_unlock find v(unlock) at=0.20019
+meas tran sem_vida_alarm find v(alarm) at=0.22
+meas tran sem_vida_unlock find v(unlock) at=0.22
+meas tran sem_vida_mag_i find i(Lload) at=0.22
+meas tran face_autorizada_unlock find v(unlock) at=0.26
+meas tran face_autorizada_mag_i find i(Lload) at=0.26
+meas tran face_autorizada_tens find v(tens) at=0.26
+meas tran face_autorizada_code find v(code) at=0.26
+meas tran face_autorizada_seg_a find v(seg_a) at=0.26
+meas tran face_autorizada_seg_d find v(seg_d) at=0.26
+meas tran lockdown_unlock find v(unlock) at=0.292
+meas tran lockdown_code find v(code) at=0.292
+meas tran lockdown_mag_i find i(Lload) at=0.292
+meas tran saida_interna_unlock find v(unlock) at=0.32
+meas tran saida_interna_code find v(code) at=0.32
+meas tran saida_interna_mag_i find i(Lload) at=0.32
+meas tran emergencia_unlock find v(unlock) at=0.345
+meas tran emergencia_code find v(code) at=0.345
+meas tran emergencia_mag_i find i(Lload) at=0.345
+meas tran porta_aberta_unlock find v(unlock) at=0.402
+meas tran porta_aberta_mag_i find i(Lload) at=0.402
+meas tran alta_impedancia_unlock find v(unlock) at=0.46
+meas tran alta_impedancia_idnum find v(idnum) at=0.46
+meas tran alta_impedancia_mag_i find i(Lload) at=0.46
+meas tran score_insuficiente_unlock find v(unlock) at=0.53
+meas tran score_insuficiente_alarm find v(alarm) at=0.53
+meas tran score_insuficiente_satnum find v(satnum) at=0.53
+meas tran compensacao_unlock find v(unlock) at=0.59
+meas tran compensacao_satnum find v(satnum) at=0.59
+meas tran compensacao_tens find v(tens) at=0.59
+meas tran saturacao_unlock find v(unlock) at=0.625
+meas tran saturacao_satnum find v(satnum) at=0.625
+meas tran saturacao_tens find v(tens) at=0.625
+meas tran id_invalido_unlock find v(unlock) at=0.675
+meas tran id_invalido_idnum find v(idnum) at=0.675
+meas tran id_invalido_alarm find v(alarm) at=0.675
+meas tran sem_rosto_unlock find v(unlock) at=0.725
+meas tran sem_rosto_active find v(active) at=0.725
+meas tran sem_rosto_disp_valid find v(disp_valid) at=0.725
+meas tran comunicacao_interrompida_active find v(active) at=0.77
+meas tran comunicacao_interrompida_unlock find v(unlock) at=0.77
+meas tran antes_da_expiracao_active find v(active) at=1.52
+meas tran antes_da_expiracao_unlock find v(unlock) at=1.52
+meas tran antes_da_expiracao_mag_i find i(Lload) at=1.52
+meas tran apos_a_expiracao_active find v(active) at=1.615
+meas tran apos_a_expiracao_unlock find v(unlock) at=1.615
+meas tran apos_a_expiracao_mag_i find i(Lload) at=1.615
+meas tran novo_reset_active find v(active) at=1.98
+meas tran novo_reset_coil_cmd find v(coil_cmd) at=1.98
+meas tran novo_reset_mag_i find i(Lload) at=1.98
+meas tran reinicio_sem_replay_active find v(active) at=2.05
+meas tran reinicio_sem_replay_has_frame find v(has_frame) at=2.05
+meas tran reinicio_sem_replay_coil_cmd find v(coil_cmd) at=2.05
+meas tran reinicio_sem_replay_unlock find v(unlock) at=2.05
+set wr_vecnames
+set wr_singlescale
+linearize v(unlock) v(alarm) v(active) v(fresh) v(coil_cmd) v(vds) i(Lload) v(idnum) v(satnum)
+wrdata build/pcb/spice/integrada.dat v(unlock) v(alarm) v(active) v(fresh) v(coil_cmd) v(vds) i(Lload) v(idnum) v(satnum)
+quit
+.endc
+.end

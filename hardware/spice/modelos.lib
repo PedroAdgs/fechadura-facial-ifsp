@@ -1,0 +1,22 @@
+* Modelos de engenharia do protótipo, próprios e não calibrados por medição.
+* Aproxima MOSFET de 55 V por VDMOS, Ron típico de projeto ~35 mOhm a Vgs=4 V.
+.model IRL_APROX VDMOS(Vto=1.65 Kp=26 Rd=13m Rs=6m Rg=2
++ Cgdmax=470p Cgdmin=110p Cgs=1.8n Cjo=800p Is=5n Bv=55 Rb=24m Rds=500meg)
+.model D5822 D(Is=8u N=1.19 Rs=.067 Cjo=160p BV=40 IBV=0.5m)
+.model CONTATO SW(Ron=45m Roff=1G Vt=2.5 Vh=.1)
+.model CHAVE_RAPIDA SW(Ron=1.5 Roff=1G Vt=2.5 Vh=.2)
+
+* Modelo pi de uma trilha, com retorno idealizado. R, L e C são parâmetros.
+.subckt PI A B G params: R=.01 L=5n C=1p
+Centrada A G {C/2}
+Rserie A TMP {R}
+Lserie TMP B {L}
+Csaida B G {C/2}
+.ends PI
+
+* Interface digital XSPICE em ponto nominal. Modelos não possuem consumo nem ruído.
+.model COMP_HC adc_bridge(in_low=1.5 in_high=3.5 rise_delay=1n fall_delay=1n)
+.model COMP_HCT adc_bridge(in_low=.8 in_high=2 rise_delay=1n fall_delay=1n)
+.model DRIVE_5 dac_bridge(out_low=0 out_high=5 out_undef=2.5 t_rise=8n t_fall=8n)
+.model DFF_HC d_dff(clk_delay=14n set_delay=10n reset_delay=10n
++ ic=0 rise_delay=4n fall_delay=4n)

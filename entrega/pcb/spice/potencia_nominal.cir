@@ -1,0 +1,47 @@
+* Alimentação e acionamento, parasitas do layout
+.include hardware/spice/modelos.lib
+.temp 27
+VSUP v12 0 12
+Xfonte v12 fuse1 0 PI R=0.030807487 L=2.85065752e-08 C=9.62730131e-12
+Xfusivel fuse2 j3_1 0 PI R=0.00986308302 L=8.71411315e-09 C=2.6999396e-12
+Xpositivo j3_2 coilp 0 PI R=0.00990317651 L=8.7520012e-09 C=2.71320042e-12
+Xdreno coilm q_d 0 PI R=0.0138146229 L=1.24483183e-08 C=4.00691142e-12
+Xretorno q_s 0 0 PI R=0.0502939882 L=6.22284251e-08 C=2.14299488e-11
+Xclamp_p coilp d_k 0 PI R=0.0182123861 L=1.5997704e-08 C=4.89919639e-12
+Xclamp_n coilm d_a 0 PI R=0.00816719351 L=7.11149757e-09 C=2.13902415e-12
+Rfuse fuse1 fuse2 .077
+Vnc nc 0 PWL(0 5 119.999m 5 120m 0)
+Snc j3_1 j3_2 nc 0 CONTATO
+Vcoil_cmd cmd q_s PWL(0 5 44.999m 5 45m 0 79.999m 0 80m 5)
+Rgate cmd gate_start 1.5k
+Rgate_pd gate_start q_s 100k
+Xgate gate_start gate q_s PI R=0.0556588616 L=2.03570508e-08 C=2.78345974e-12
+Mreal q_d gate q_s IRL_APROX
+
+Bvgs vgs 0 V=V(gate)-V(q_s)
+Bvds vds 0 V=V(q_d)-V(q_s)
+Lload coilp coil_internal 0.1
+Rload coil_internal coilm 30
+Dclamp d_a d_k D5822
+Rdc dr_ref 0 20meg
+Rbridge j3_2 dr_ref 20meg
+.tran 1u 240m
+.control
+run
+meas tran corrente find i(Lload) at=35m
+meas tran pico max v(vds) from=44m to=180m
+meas tran pico_neg min v(vds) from=119m to=180m
+meas tran dreno_gnd_min min v(q_d) from=119m to=180m
+meas tran gate_on find v(vgs) at=100m
+meas tran gate_max max v(vgs) from=44m to=180m
+meas tran gate_min min v(vgs) from=44m to=180m
+meas tran i_liberado find i(Lload) at=75m
+meas tran i_final find i(Lload) at=235m
+meas tran queda_trilhas find v(q_s) at=35m
+meas tran soltura when i(Lload)=0.04 fall=2
+set wr_vecnames
+set wr_singlescale
+wrdata build/pcb/spice/potencia_nominal.dat v(vds) i(Lload) v(vgs) v(nc)
+quit
+.endc
+.end

@@ -1,0 +1,30 @@
+* Dois canais do watchdog. A descarga interna é uma aproximação RC.
+.include hardware/spice/modelos.lib
+.model DRC D(Is=6e-06 N=1.18 Rs=.12 Cjo=95p BV=40 IBV=0.5m)
+VCC vcc 0 PWL(0 5 3.200s 5 3.201s 0 3.300s 0)
+V1 p1 0 PWL(0 0 49.99m 0 50m 5 51m 5 51.01m 0 799.99m 0 800m 5 801m 5 801.01m 0)
+V2 p2 0 PWL(0 0 399.99m 0 400m 5 401m 5 401.01m 0)
+R19 vcc rc1 493500
+R20 vcc rc2 493500
+C4 rc1 0 5.17e-06
+C5 rc2 0 5.17e-06
+D2 rc1 vcc DRC
+D3 rc2 vcc DRC
+S1 rc1 0 p1 0 CHAVE_RAPIDA
+S2 rc2 0 p2 0 CHAVE_RAPIDA
+Bfresh fresh 0 V=V(vcc)>4 && ((V(rc1)<V(vcc)*0.45118836) || (V(rc2)<V(vcc)*0.45118836)) ? 5 : 0
+Bstress stress 0 V=max(V(rc1),V(rc2))-V(vcc)
+.tran 150u 3.3s
+.control
+run
+meas tran incio_ativo find v(fresh) at=20m
+meas tran ativo_sinal find v(fresh) at=810m
+meas tran timeout when v(fresh)=2.5 fall=1 td=.805s
+meas tran sobretensao max v(stress) from=3.2s to=3.25s
+meas tran apos_queda find v(fresh) at=3.25s
+set wr_vecnames
+set wr_singlescale
+wrdata build/pcb/spice/watchdog_carga_franca.dat v(fresh) v(rc1) v(rc2) v(vcc)
+quit
+.endc
+.end

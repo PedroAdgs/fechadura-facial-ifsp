@@ -1,0 +1,205 @@
+{
+  "potencia_nominal": {
+    "corrente": 0.396466,
+    "pico": 12.5272,
+    "pico_neg": -0.00135238,
+    "dreno_gnd_min": -3.1935,
+    "gate_on": 4.92611,
+    "gate_max": 4.92611,
+    "gate_min": -0.00958673,
+    "i_liberado": 2.87874e-08,
+    "i_final": 1.19071e-08,
+    "queda_trilhas": 0.0199402,
+    "soltura": 0.12699
+  },
+  "interface_nominal": {
+    "clock_alto": 3.27867,
+    "clock_baixo": 1.65364e-07,
+    "clock_subida": 2.06151e-06,
+    "clock_descida": 4.09735e-06,
+    "load_latch": 1.20722e-05,
+    "cap_mais_cedo": 1.7709e-05,
+    "cap_mais_tarde": 2.47493e-05,
+    "cap_rearma": 0.000135395
+  },
+  "watchdog_nominal": {
+    "incio_ativo": 0.0,
+    "ativo_sinal": 5.0,
+    "timeout": 1.60489,
+    "sobretensao": 0.299809,
+    "apos_queda": 0.0
+  },
+  "alimentacao_nominal": {
+    "v_cam_min": 4.92092,
+    "v_log_min": 4.8782,
+    "queda": 0.0,
+    "primeiro": 0.354221,
+    "segundo": 1.25077,
+    "v_apos": 4.98776
+  },
+  "potencia_alimentacao_min": {
+    "corrente": 0.31435,
+    "pico": 11.9239,
+    "pico_neg": -0.000983592,
+    "dreno_gnd_min": -2.54433,
+    "gate_on": 4.92611,
+    "gate_max": 4.92612,
+    "gate_min": -0.00607183,
+    "i_liberado": 2.28187e-08,
+    "i_final": 1.13994e-08,
+    "queda_trilhas": 0.0158099,
+    "soltura": 0.121027
+  },
+  "interface_alimentacao_min": {
+    "clock_alto": 2.62375,
+    "clock_baixo": 3.02812e-07,
+    "clock_subida": 2.09628e-06,
+    "clock_descida": 4.08879e-06,
+    "load_latch": 1.21445e-05,
+    "cap_mais_cedo": 2.08079e-05,
+    "cap_mais_tarde": 3.51225e-05,
+    "cap_rearma": 0.000135781
+  },
+  "watchdog_alimentacao_min": {
+    "incio_ativo": 0.0,
+    "ativo_sinal": 5.0,
+    "timeout": 1.59891,
+    "sobretensao": 0.376791,
+    "apos_queda": 0.0
+  },
+  "alimentacao_alimentacao_min": {
+    "v_cam_min": 4.91701,
+    "v_log_min": 4.87429,
+    "queda": 0.0,
+    "primeiro": 0.704561,
+    "segundo": 1.6009,
+    "v_apos": 4.98664
+  },
+  "potencia_alimentacao_max": {
+    "corrente": 0.519167,
+    "pico": 13.1134,
+    "pico_neg": -0.00172737,
+    "dreno_gnd_min": -3.96345,
+    "gate_on": 4.92611,
+    "gate_max": 4.92611,
+    "gate_min": -0.0131762,
+    "i_liberado": 0.0395551,
+    "i_final": 1.00008e-08,
+    "queda_trilhas": 0.0261296,
+    "soltura": 0.14941
+  },
+  "interface_alimentacao_max": {
+    "clock_alto": 3.57552,
+    "clock_baixo": 1.03162e-07,
+    "clock_subida": 2.0531e-06,
+    "clock_descida": 4.09941e-06,
+    "load_latch": 1.206e-05,
+    "cap_mais_cedo": 1.63981e-05,
+    "cap_mais_tarde": 2.14586e-05,
+    "cap_rearma": 0.000132965
+  },
+  "watchdog_alimentacao_max": {
+    "incio_ativo": 0.0,
+    "ativo_sinal": 5.0,
+    "timeout": 1.45803,
+    "sobretensao": 0.255311,
+    "apos_queda": 0.0
+  },
+  "alimentacao_alimentacao_max": {
+    "v_cam_min": 4.92483,
+    "v_log_min": 4.88211,
+    "queda": 0.0,
+    "primeiro": 0.153941,
+    "segundo": 1.05073,
+    "v_apos": 4.98888
+  },
+  "potencia_carga_franca": {
+    "corrente": 0.519167,
+    "pico": 13.1129,
+    "pico_neg": -0.00180122,
+    "dreno_gnd_min": -4.11741,
+    "gate_on": 4.92611,
+    "gate_max": 4.92613,
+    "gate_min": -0.013171,
+    "i_liberado": 4.00809e-07,
+    "i_final": 1.00003e-08,
+    "queda_trilhas": 0.0261296,
+    "soltura": 0.121991
+  },
+  "interface_carga_franca": {
+    "clock_alto": 2.62375,
+    "clock_baixo": 4.8219e-07,
+    "clock_subida": 2.09745e-06,
+    "clock_descida": 4.08997e-06,
+    "load_latch": 1.21456e-05,
+    "cap_mais_cedo": 2.08092e-05,
+    "cap_mais_tarde": 3.51238e-05,
+    "cap_rearma": 0.000135783
+  },
+  "watchdog_carga_franca": {
+    "incio_ativo": 0.0,
+    "ativo_sinal": 5.0,
+    "timeout": 1.65126,
+    "sobretensao": 0.265487,
+    "apos_queda": 0.0
+  },
+  "alimentacao_carga_franca": {
+    "v_cam_min": 4.91701,
+    "v_log_min": 4.87429,
+    "queda": 0.0,
+    "primeiro": 0.153941,
+    "segundo": 1.05073,
+    "v_apos": 4.98664
+  },
+  "potencia_indutancia_alta": {
+    "corrente": 0.469806,
+    "pico": 12.0552,
+    "pico_neg": -0.00139761,
+    "dreno_gnd_min": -3.54637,
+    "gate_on": 4.92611,
+    "gate_max": 4.92611,
+    "gate_min": -0.0103849,
+    "i_liberado": 0.0274272,
+    "i_final": 1.13996e-08,
+    "queda_trilhas": 0.0236284,
+    "soltura": 0.146322
+  },
+  "interface_indutancia_alta": {
+    "clock_alto": 3.27756,
+    "clock_baixo": 1.40658e-07,
+    "clock_subida": 2.06116e-06,
+    "clock_descida": 4.09561e-06,
+    "load_latch": 1.20713e-05,
+    "cap_mais_cedo": 1.68989e-05,
+    "cap_mais_tarde": 2.29322e-05,
+    "cap_rearma": 0.000132042
+  },
+  "watchdog_indutancia_alta": {
+    "incio_ativo": 0.0,
+    "ativo_sinal": 5.0,
+    "timeout": 1.39293,
+    "sobretensao": 0.369149,
+    "apos_queda": 0.0
+  },
+  "alimentacao_indutancia_alta": {
+    "v_cam_min": 4.92483,
+    "v_log_min": 4.88211,
+    "queda": 0.0,
+    "primeiro": 0.704561,
+    "segundo": 1.6009,
+    "v_apos": 4.98888
+  },
+  "dreno_em_curto": {
+    "corrente": 0.519398,
+    "pico": 0.0114349,
+    "pico_neg": -0.00121193,
+    "dreno_gnd_min": -4.1214,
+    "gate_on": 2.34254e-14,
+    "gate_max": 6.49115e-11,
+    "gate_min": -0.00191733,
+    "i_liberado": 0.519398,
+    "i_final": 1.00008e-08,
+    "queda_trilhas": 0.0261412,
+    "soltura": 0.149882
+  }
+}

@@ -1,0 +1,41 @@
+* Recepção e CAP com tolerâncias
+.include hardware/spice/modelos.lib
+Vsrc source 0 PULSE(0 2.64 2u 8n 8n 2u 8u)
+Rgpio source cable 65
+Lcable cable j1 3.6e-07
+Ccable j1 0 6e-11
+Xsrc j1 r37p1 0 PI R=0.0420243991 L=1.55185397e-08 C=2.02778095e-12
+R6 r37p1 0 10500.0
+R37 r37p1 sclk_start 2310.0
+Xsclk sclk_start sclk 0 PI R=0.064798208 L=2.35653255e-08 C=3.26897754e-12
+Cclock sclk 0 23p
+VLOAD source_l 0 PULSE(0 2.64 12u 8n 8n 100u 200u)
+Rgl source_l out_l 65
+Lcablel out_l jload 3.6e-07
+Ccablel jload 0 6e-11
+Xsrc_l jload r38p1 0 PI R=0.0355489482 L=1.28471319e-08 C=1.77706978e-12
+R7 r38p1 0 10500.0
+R38 r38p1 load_start 2310.0
+Xload load_start load 0 PI R=0.0622839912 L=2.22807645e-08 C=3.22648006e-12
+Cload load 0 23p
+R18 load cap_start 10500.0
+Xcap cap_start cap_rc 0 PI R=0.0188416071 L=6.99956248e-09 C=8.99934371e-13
+C3 cap_rc 0 1.1e-09
+Cin cap_rc 0 10p
+.tran 5n 145u
+.control
+run
+meas tran clock_alto find v(sclk) at=3.5u
+meas tran clock_baixo find v(sclk) at=5u
+meas tran clock_subida when v(sclk)=2 rise=1
+meas tran clock_descida when v(sclk)=.8 fall=1
+meas tran load_latch when v(load)=2 rise=1
+meas tran cap_mais_cedo when v(cap_rc)=1.2 rise=1
+meas tran cap_mais_tarde when v(cap_rc)=2.1 rise=1
+meas tran cap_rearma when v(cap_rc)=.5 fall=1
+set wr_vecnames
+set wr_singlescale
+wrdata build/pcb/spice/interface_carga_franca.dat v(sclk) v(load) v(cap_rc)
+quit
+.endc
+.end

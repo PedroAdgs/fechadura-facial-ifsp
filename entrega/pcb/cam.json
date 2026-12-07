@@ -1,0 +1,11 @@
+{
+  "arquivos_gerber": 9,
+  "pads_ipc": 564,
+  "vias_ipc": 107,
+  "furos_metalizados": 573,
+  "furos_nao_metalizados": 4,
+  "contorno_mm": [
+    176.0,
+    116.0
+  ]
+}

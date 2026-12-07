@@ -1,0 +1,13 @@
+(version 1)
+(rule "Largura mínima de sinal"
+    (condition "A.Type == 'Track'")
+    (constraint track_width (min 0.25mm)))
+(rule "Alimentação de 5 V com alívio local"
+    (condition "A.Type == 'Track' && A.NetName == '+5V'")
+    (constraint track_width (min 0.33mm) (opt 0.45mm)))
+(rule "Retorno de alimentação com alívio local"
+    (condition "A.Type == 'Track' && A.NetName == 'GND'")
+    (constraint track_width (min 0.27mm) (opt 0.45mm)))
+(rule "Alimentação de 12 V e eletroímã"
+    (condition "A.Type == 'Track' && (A.NetName == '+12V' || A.NetName == '12V_F' || A.NetName == 'MAG_PLUS' || A.NetName == 'MAG_LOW')")
+    (constraint track_width (min 0.90mm)))

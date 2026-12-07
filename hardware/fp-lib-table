@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "IFSP_LED") (type "KiCad") (uri "${KIPRJMOD}/IFSP_LED.pretty") (options "") (descr "Encapsulamentos específicos da placa IFSP"))
+)

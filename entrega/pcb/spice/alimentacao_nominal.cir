@@ -1,0 +1,45 @@
+* Distribuição e reset com carga da câmera e interrupção da fonte
+.include hardware/spice/modelos.lib
+.temp 27
+Vsource src 0 PWL(0 0 8m 12 799m 12 800m 3.2 900m 3.2 902m 12)
+Rsource src conn .11
+Xin conn fuse1 0 PI R=0.030807487 L=2.85065752e-08 C=9.62730131e-12
+Rfuse fuse1 fuse2 .077
+Xbuckin fuse2 buck_in 0 PI R=0.037017182 L=3.37682364e-08 C=1.11188828e-11
+Cin buck_in 0 100u
+Breg v_ideal 0 V=min(5.03,max(0,V(buck_in)-1.55))
+Rreg v_ideal v_out 0.115
+Xcam v_out cam_p 0 PI R=0.0251293479 L=3.05209783e-08 C=1.03323424e-11
+Xgcam cam_n 0 0 PI R=0.0310093112 L=3.79297316e-08 C=1.29254061e-11
+Xlog v_out log_p 0 PI R=0.450485655 L=2.84458395e-07 C=4.19095481e-11
+Xglog log_n 0 0 PI R=0.115615011 L=9.10893222e-08 C=2.07397591e-11
+Rbulk v_out cb .08
+C2 cb 0 470u
+Ccam cam_p cam_n 22u
+Clog log_p log_n 2.3u
+Icam cam_p cam_n PWL(0 0 5m 0 8m .16 744m .16 744.005m .55 760m .55 760.005m .16)
+Ilogic log_p log_n PWL(0 0 5m 0 8m .035 744m .035 744.005m .13 760m .13 760.005m .035)
+Bcam v_cam 0 V=V(cam_p)-V(cam_n)
+Blog v_log 0 V=V(log_p)-V(log_n)
+* Equivalente interno do MCP100-475, com VTRIP e tRPU da folha de dados.
+Bvalid valid 0 V=V(v_log)>4.625 ? 5 : 0
+Bdischarge dis 0 V=5-V(valid)
+Rtimer valid por 100k
+Ctimer por 0 3.52023334e-06
+Spor por 0 dis 0 CHAVE_RAPIDA
+Breset reset_ok 0 V=(V(por)>3.15 && V(valid)>2.5) ? 5 : 0
+.tran 30u 1.65
+.control
+run
+meas tran v_cam_min min v(v_cam) from=745m to=759m
+meas tran v_log_min min v(v_log) from=745m to=759m
+meas tran queda find v(reset_ok) at=801m
+meas tran primeiro when v(reset_ok)=2.5 rise=1
+meas tran segundo when v(reset_ok)=2.5 rise=2
+meas tran v_apos find v(v_log) at=1.64s
+set wr_vecnames
+set wr_singlescale
+wrdata build/pcb/spice/alimentacao_nominal.dat v(v_log) v(v_cam) v(reset_ok) v(buck_in)
+quit
+.endc
+.end

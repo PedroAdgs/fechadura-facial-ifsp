@@ -1,0 +1,39 @@
+refs,item,quantidade,unitario_brl,evidencia,tipo
+U1 U2,SN74HCT595N,2,6.00,Reserva local ou compra conjunta SOIC equivalente,estimativa
+U3,74HC173D SOIC-16,1,8.00,https://www.digikey.com.br/pt/products/detail/nexperia-usa-inc/74HC173D-653/1230140,estimativa usando canal internacional
+U4 U13,SN74HCT14N,2,5.00,Reserva para lógica HCT DIP,estimativa
+U5,74HC123D SOIC-16,1,1.50,https://evatron.com.br/produto/74hc123d/,anúncio nacional
+U6 U22,74HC283 DIP-16,2,7.15,https://www.eletronicasystem.com.br/produto/ci-74hc283-circuito-integrado,anúncio nacional
+U7 U9,SN74HC32N,2,4.00,Reserva para lógica HC DIP,estimativa
+U8,CD74HC85E,1,8.00,Reserva para comparador HC DIP,estimativa
+U10 U18,SN74HC00N,2,3.50,Reserva para lógica HC DIP,estimativa
+U11,SN74HC08N,1,4.00,Reserva para lógica HC DIP,estimativa
+U12,SN74HC11N,1,5.00,Reserva para lógica HC DIP,estimativa
+U14,SN74HC86N,1,4.50,Reserva para lógica HC DIP,estimativa
+U15,SN74HC148N,1,3.50,https://www.hiteletronica.com.br/circuito-integrado-sn-74hc148,anúncio nacional confirmar DIP
+U16,SN74HC10N,1,4.50,Reserva para lógica HC DIP,estimativa
+U17,SN74HC27N,1,5.00,Reserva para lógica HC DIP,estimativa
+U19,SN74HC157N,1,5.50,Reserva para MUX HC DIP,estimativa
+U20,MCP100-475DI/TO,1,12.00,https://www.digikey.com.br/pt/products/detail/microchip-technology/MCP100-475DI-TO/275213,estimativa usando canal internacional
+U21,Módulo LM2596 ajustável,1,8.90,https://www.eletrogate.com/modulo-regulador-de-tensao-step-down-lm2596,anúncio nacional
+U23,CD4511BE DIP-16,1,6.50,https://www.multcomercial.com.br/circuito-integrado-porta-logica-cd4511be-dip-16-cod-loja-79-texas.html,anúncio nacional
+U24,SN74HC74N,1,5.00,Reserva para flip-flop HC DIP,estimativa
+Q1,IRLZ44NPBF,1,10.91,https://saaesaocarlos.com.br/wp-content/uploads/2026/03/EDITAL%20DISPENSA%20023-2026%20-%20COMPONENTES%20ELETRONICOS.pdf,referência de orçamento público
+Q2,BC337-40,1,1.30,Reserva para NPN TO-92,estimativa
+F1,Fusível 1.5 A retardado + suporte,1,8.00,Reserva para proteção de entrada,estimativa
+D1,1N5822,1,1.50,Reserva para Schottky 3 A,estimativa
+D2 D3,1N5819,2,0.70,Reserva para Schottky 1 A,estimativa
+DS1 DS2,SC56-11SRWA,2,7.00,Reserva para dois dígitos de cátodo comum,estimativa
+R1–R39,Resistores 1/4 W,39,0.20,Pacote de resistores 1 a 5%,estimativa
+C1 C2,Capacitores de filtro,2,2.50,Reserva para eletrolíticos,estimativa
+C3,1 nF C0G,1,0.75,Reserva para cerâmico,estimativa
+C4 C5,4.7 µF filme,2,8.00,Proteção de prazo e baixa fuga,estimativa
+C6–C8 C20–C43,Capacitores 100 nF,27,0.30,Pacote de capacitores cerâmicos,estimativa
+J1–J12,Bornes e conectores,12,2.75,Mistura de pin headers e bornes CC,estimativa
+EXT1,XIAO ESP32S3 Sense SKU 113991115,1,169.00,https://www.robocore.net/seeed-studio?newlang=english,preço nacional sem estoque observado
+EXT2,Eletroímã IPEC M150 sobrepor 12 V,1,188.82,https://www.igtechgrupo.com.br/controle-de-acesso/fechaduras/fechadura-eletromagnetica/fechadura-eletromagnetica-com-sensor-m150-preta-eletroima-ipec,anúncio nacional
+EXT3,Fonte 12 V CC 2 A de bancada,1,38.00,Reserva para fonte externa isolada,estimativa
+EXT4,Buzzer piezo ativo 5 V,1,5.00,Reserva para piezo ativo 5 V até 20 mA,estimativa
+EXT5,Microswitches com alavanca,3,3.50,Contato seco de três pistas,estimativa
+EXT6,Chaves e contatos externos,1,34.00,Contatos NC em série de regime CC e chaves NA de bancada,estimativa
+EXT7,Fiação e protótipo,1,29.00,Placa universal cabos adaptadores SOIC e came de bancada,estimativa

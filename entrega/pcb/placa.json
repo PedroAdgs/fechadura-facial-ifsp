@@ -1,0 +1,32 @@
+{
+  "referencias_eletricas": 115,
+  "circuitos_integrados": 23,
+  "terminais": 562,
+  "ilhas": 564,
+  "ilhas_smd": 98,
+  "pads_sem_conexao_intencional": 24,
+  "redes_com_dois_ou_mais_pads": 128,
+  "furos_montagem_mm": {
+    "3.2": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ]
+  },
+  "camadas_cobre": 2,
+  "segmentos_por_largura_mm": {
+    "0.9": 23,
+    "0.45": 466,
+    "0.3374": 4,
+    "1.2": 18,
+    "0.25": 1135,
+    "0.27": 2
+  },
+  "vias_por_diametro_e_furo_mm": {
+    "0.6/0.3": 107
+  },
+  "segmentos": 1648,
+  "vias": 107,
+  "caminhos_rlc": 24
+}

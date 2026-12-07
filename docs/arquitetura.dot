@@ -1,0 +1,38 @@
+digraph controlador {
+  graph [rankdir=LR, bgcolor=white, dpi=150, pad=".24", nodesep=.32, ranksep=.48,
+         fontname="DejaVu Sans", labelloc=t, label="Arquitetura funcional da fechadura de bancada"]
+  node [shape=box, style="rounded,filled", fillcolor="#edf4f8", color="#174565",
+        fontname="DejaVu Sans", fontsize=11, margin=".12,.08"]
+  edge [color="#344d62", fontname="DejaVu Sans", fontsize=9]
+  cam [label="ESP32-S3 Sense\nCâmera, detector e similaridade"]
+  serial [label="2 × 74HCT595\nRegistro série/paralelo"]
+  registro [label="74HC173\nID com saídas 3 estados"]
+  janela [label="74HC123 e 74HC74\nPrazo e primeira captura"]
+  arit [label="74HC283 e OR\nSoma saturada S + L"]
+  comp [label="74HC85\nLimiar ≥ 10"]
+  faixa [label="Faixa ID 1–9"]
+  pos [label="Sensor Gray de 3 bits\n74HC86, posição e fechado"]
+  req [label="Incêndio, REX e lockdown"]
+  gate [label="74HC148 e NAND\nPrioridade, destrava e alarme", fillcolor="#ddefe3"]
+  mos [label="MOSFET · eletroímã 12 V\nCorte série independente", fillcolor="#f9eddb"]
+  disp [label="74HC157 · +6 · CD4511\nID / score decimal"]
+  lab [label="Chaves LAB\nVida e LUX (0–3)", fillcolor="#f9eddb"]
+  cam -> serial [label="DATA, SCLK, LOAD"]
+  cam -> janela [label="WINDOW"]
+  serial -> registro [label="D[3:0]"]
+  serial -> arit [label="Score bruto"]
+  serial -> janela [label="TAG"]
+  serial -> gate [label="Presença e candidato"]
+  janela -> gate [label="Amostra ativa"]
+  registro -> faixa
+  registro -> disp [label="ID"]
+  arit -> comp
+  arit -> disp [label="Score sat."]
+  comp -> gate
+  faixa -> gate
+  req -> gate
+  pos -> gate [label="Fechado"]
+  lab -> arit [label="LUX"]
+  lab -> gate [label="Vida"]
+  gate -> mos
+}
